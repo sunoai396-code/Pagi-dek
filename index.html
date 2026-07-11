@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bangunin Dek</title>
+<style>
+body{margin:0;background:#0b141a;font-family:Arial,sans-serif;display:flex;justify-content:center}
+.phone{width:390px;min-height:100vh;background:#111b21}
+.header{background:#202c33;color:#fff;padding:14px;font-weight:bold}
+.chat{padding:12px;display:flex;flex-direction:column}
+.typing{color:#9fb3bd;font-style:italic;margin:8px 0}
+.msg{align-self:flex-end;background:#005c4b;color:#fff;padding:10px 12px;border-radius:10px;max-width:80%;margin:6px 0;opacity:0;transform:translateY(8px);transition:.35s}
+.time{font-size:10px;color:#cfe9df;text-align:right;margin-top:4px}
+.final{display:none;text-align:center;padding:24px;font-size:28px;color:#ffd54f}
+</style>
+</head>
+<body>
+<div class="phone">
+<div class="header">💚 Dek ❤️</div>
+<div class="chat" id="chat">
+<div class="typing" id="typing">sedang mengetik...</div>
+</div>
+<div class="final" id="final">🌞 Bangun ya dek...<br>Semoga harimu menyenangkan ❤️🥹</div>
+</div>
+
+<script>
+const msgs=[
+"Pagiii dek ☀️",
+"Udah bangun belum? 🥺",
+"Tok tok tok... 🚪",
+"Ayo buka matanya pelan-pelan 😆",
+"Matahari udah nyapa adek loh 🌞",
+"Jangan lupa sarapan ya ❤️",
+"Semangat kerja/aktivitas hari ini 🤍",
+"Aku cuma mau bilang...",
+"...",
+"...",
+"Mas sayang adek 🥰",
+"Bangun donggg 😭",
+"Kalau udah bangun kabarin mas yaa ❤️"
+];
+
+const chat=document.getElementById('chat');
+const typing=document.getElementById('typing');
+let i=0;
+
+function waktu(){
+ const d=new Date();
+ return d.getHours().toString().padStart(2,'0')+":"+d.getMinutes().toString().padStart(2,'0');
+}
+
+function kirim(){
+ if(i>=msgs.length){
+   typing.style.display='none';
+   document.getElementById('final').style.display='block';
+   return;
+ }
+ typing.textContent="sedang mengetik...";
+ setTimeout(()=>{
+   const el=document.createElement('div');
+   el.className='msg';
+   el.innerHTML=msgs[i]+'<div class="time">'+waktu()+' ✓✓</div>';
+   chat.insertBefore(el,typing);
+   requestAnimationFrame(()=>{
+      el.style.opacity=1;
+      el.style.transform='translateY(0)';
+   });
+   i++;
+   kirim();
+ },900);
+}
+kirim();
+</script>
+</body>
+</html>
